@@ -1,0 +1,27 @@
+.melt {
+  position: relative;
+  display: inline-block;
+}
+
+.melt img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+
+  /* Mask = Gradient + Noise */
+  -webkit-mask-image:
+    linear-gradient(to bottom, black 60%, transparent 100%),
+    var(--noise-url);
+  -webkit-mask-composite: destination-in;
+  -webkit-mask-size: 100% 100%, 100% 100%;
+  -webkit-mask-repeat: no-repeat, repeat;
+
+  mask-image:
+    linear-gradient(to bottom, black 60%, transparent 100%),
+    var(--noise-url);
+  mask-composite: intersect;
+  mask-size: 100% 100%, 100% 100%;
+  mask-repeat: no-repeat, repeat;
+}
+
